@@ -75,6 +75,12 @@ function updateState(state) {
 let spawnerNextRunAt = null, spawnerOn = false;
 function renderSpawnerStatus() {
   const label = document.querySelector('#spawner-status'), timer = document.querySelector('#spawner-countdown');
+  const next = document.querySelector('#spawner-next');
+  if (next) {
+    if (!spawnerOn) next.textContent = 'Off';
+    else if (!spawnerNextRunAt) next.textContent = 'Running / waiting';
+    else { const t = Math.max(0, Math.round((spawnerNextRunAt - Date.now()) / 1000)); next.textContent = `${Math.floor(t / 60)}m ${String(t % 60).padStart(2, '0')}s`; }
+  }
   if (!label || !timer) return;
   label.textContent = spawnerOn ? 'Next run' : 'Spawner farming is off';
   if (!spawnerOn || !spawnerNextRunAt) { timer.textContent = spawnerOn ? 'Waiting...' : '--'; return; }
