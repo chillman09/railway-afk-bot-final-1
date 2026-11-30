@@ -1,0 +1,34 @@
+{
+  "name": "afk-bot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start:node": "node node-agent/agent.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "canvas": "^3.2.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "express-session": "^1.18.0",
+    "helmet": "^8.1.0",
+    "http-proxy-middleware": "^2.0.10",
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "mongodb": "^6.10.0",
+    "prismarine-viewer": "^1.33.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.7.5",
+    "socks": "^2.8.7"
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Bot — an AFK bot that never logs off</title><link rel="icon" type="image/png" href="/aurora-bot.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap"><link rel="stylesheet" href="/styles.css">
+<style>
+.nav{position:fixed;inset:12px 16px auto;display:flex;justify-content:space-between;align-items:center;z-index:40}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:90px 20px 40px}
+.title{font:700 clamp(54px,15vw,190px)/.9 var(--font-display);display:flex;justify-content:center;margin:0}
+.title span{display:inline-block;background:linear-gradient(180deg,#fff 20%,var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;will-change:transform,opacity;animation:drop .9s cubic-bezier(.2,.85,.25,1) both paused;animation-delay:calc(var(--i)*.08s)}.go .title span{animation-play-state:running}
+@keyframes drop{from{opacity:0;transform:translate3d(0,-70px,0)}to{opacity:1;transform:none}}
+.mascot{width:min(240px,50vw);image-rendering:pixelated;border:3px solid var(--line2);box-shadow:8px 8px 0 rgba(0,0,0,.5),0 0 40px rgba(150,100,255,.5);transition:transform .2s;display:block}.fl{display:inline-block;margin-bottom:28px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translate3d(0,-14px,0)}}
+.hero p{max-width:46ch;margin:20px auto 28px;color:var(--muted);font-size:18px}
+.scene{height:420vh}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(#3a7bd5,#f6b26b 78%)}.night{position:absolute;inset:0;background:linear-gradient(#070520,#1b1250 80%);opacity:0}
+.orb{position:absolute;width:64px;height:64px;background:#ffe27a;box-shadow:0 0 60px #ffd45e}.moon{background:#e8e4ff;box-shadow:0 0 50px #b9a8ff;opacity:0}
+.ground{position:absolute;left:0;right:0;bottom:0;height:26vh;background:linear-gradient(#5ec45a 0 18px,#3d9a43 18px 26px,#7a5230 26px);background-size:100% 100%;border-top:4px solid #2d6e33}
+.ground::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 47px,rgba(0,0,0,.18) 47px 49px)}
+.walker{position:absolute;bottom:calc(26vh - 6px);width:120px;image-rendering:pixelated;border:3px solid #1b1250;animation:bob .5s steps(2) infinite}@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
+.flag{position:absolute;bottom:26vh;width:6px;height:90px;background:#3b2a17}.flag::before{content:"";position:absolute;left:6px;top:0;width:44px;height:28px;background:#555;transition:.3s}.flag.lit::before{background:var(--aur);box-shadow:0 0 24px var(--aur)}
+.caps{position:absolute;left:0;right:0;top:16vh;text-align:center;padding:0 20px}
+.cap{position:absolute;left:0;right:0;opacity:0;transform:translateY(20px);transition:.5s}.cap.on{opacity:1;transform:none}
+.cap h2{font-size:clamp(30px,5vw,64px);color:#fff;text-shadow:4px 4px 0 rgba(0,0,0,.45)}.cap p{color:#fff;font-size:18px;text-shadow:2px 2px 0 rgba(0,0,0,.5);margin:8px 0 0}
+.hz{height:340vh}.hz .stick{display:flex;align-items:center}.track{display:flex;gap:28px;padding:0 8vw;will-change:transform}
+.card{flex:none;width:min(420px,78vw);min-height:340px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.card h3{font-size:30px;margin-bottom:10px}.card p{color:var(--muted)}.card .ic{font:700 64px var(--font-display);color:var(--aur)}
+.sec{max-width:980px;margin:0 auto;padding:12vh 24px}.sec>h2{font-size:clamp(30px,5vw,56px);margin-bottom:26px}
+.term{background:#04030d;border:2px solid var(--line2);padding:20px;font:14px/1.7 var(--font-mono);min-height:250px;box-shadow:6px 6px 0 rgba(0,0,0,.5)}.term .c{color:var(--aur)}.term .w{color:var(--warn)}.term .s{color:#8fd4ff}.term .m{color:var(--text-faint)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}.steps .panel{counter-increment:s}.steps .panel::before{content:counter(s);display:block;font:700 56px var(--font-display);color:var(--accent)}
+.steps h3{font-size:22px;margin:4px 0 6px}.steps p{margin:0;color:var(--muted)}
+.cta{text-align:center;padding:14vh 20px 10vh}.cta h2{font-size:clamp(34px,7vw,92px);line-height:1}
+@media(max-width:800px){.steps{grid-template-columns:1fr}.scene{height:340vh}.hz{height:300vh}.hero p{font-size:16px}
+.nav{inset:8px 10px auto}.nav .brand span{display:none}.walker{width:76px}.orb{width:44px;height:44px}.caps{top:12vh}.cap p{font-size:15px}.ground{height:22vh}.walker{bottom:calc(22vh - 6px)}.flag{bottom:22vh;height:64px}.flag::before{width:30px;height:20px}
+.track{gap:16px;padding:0 6vw}.card{min-height:280px;padding:20px}.card h3{font-size:24px}.card .ic{font-size:48px}.sec{padding:9vh 18px}.term{font-size:12px;padding:14px;min-height:220px}.cta{padding:10vh 18px 8vh}}
+@media(hover:none){#glow{display:none}}
+
+.marq{overflow:hidden;border-block:2px solid var(--line);background:rgba(var(--tint),.12);padding:14px 0;transform:rotate(-1.2deg);margin:6vh -2vw}
+.marq div{display:flex;gap:44px;width:max-content;font:700 22px var(--font-display);color:var(--accent);animation:mq 22s linear infinite;white-space:nowrap}.marq b{color:var(--aur)}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.pv{padding:10vh 20px;text-align:center}.pv h2{font-size:clamp(30px,5vw,56px);margin-bottom:6vh}
+.win{max-width:900px;margin:0 auto;border:2px solid var(--line2);background:#0d0a28;box-shadow:12px 12px 0 rgba(0,0,0,.5),0 0 90px rgba(var(--tint),.35);text-align:left;transform-origin:50% 0;will-change:transform}
+.win-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:2px solid var(--line);font:12px var(--font-mono);color:var(--muted)}.win-bar i{width:11px;height:11px;background:var(--danger)}.win-bar i+i{background:var(--warn)}.win-bar i+i+i{background:var(--ok)}.win-bar span{margin-left:10px}
+.win-body{display:grid;grid-template-columns:150px 1fr}.win-side{padding:14px;border-right:2px solid var(--line);display:grid;gap:8px;align-content:start;font:700 14px var(--font-display);color:var(--muted)}.win-side b{padding:8px 10px;border:2px solid transparent}.win-side b:first-child{color:#fff;border-color:var(--line2);background:rgba(var(--tint),.35)}
+.win-main{padding:16px;display:grid;gap:12px}.win-banner{display:flex;gap:14px;align-items:center;padding:14px;border:2px solid var(--line);background:rgba(var(--tint),.18)}.win-banner .dot{width:26px;height:26px;background:var(--ok);box-shadow:var(--glow-ok);animation:orb 2.4s ease-in-out infinite}.win-banner small{display:block;color:var(--muted);font-size:11px}.win-banner strong{font:700 26px var(--font-display)}
+.win-v{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.win-v div{border:2px solid var(--line);padding:10px;font-size:12px;color:var(--muted)}.win-v strong{display:block;font:700 18px var(--font-display);color:var(--text)}
+.win-log{background:#04030d;border:2px solid var(--line);padding:12px;font:12px/1.7 var(--font-mono);color:var(--aur)}.win-log span{color:var(--text-faint)}
+@media(max-width:800px){.win-side{display:none}.win-body{grid-template-columns:1fr}.marq{font-size:18px}.marq div{font-size:18px}.win-v{grid-template-columns:1fr 1fr}}
+#boot{position:fixed;inset:0;background:var(--bg);z-index:300;display:grid;place-items:center;transition:opacity .5s}#boot.out{opacity:0;pointer-events:none}
+#boot .bt{width:min(380px,84vw);font:14px/1.8 var(--font-mono);color:var(--aur)}#boot .bar{height:14px;border:2px solid var(--line2);margin-top:14px}#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--aur));transition:width .3s steps(5)}
+.mw{position:relative;display:block;transition:transform .2s}.eye{position:absolute;top:46%;width:7.5%;height:7.5%;transform:translate(-50%,-50%);background:#f3d2ff;box-shadow:0 0 16px #d98bff;opacity:.8;mix-blend-mode:screen;transition:transform .08s}
+.nav{padding:6px 8px 6px 12px;border:2px solid transparent;transition:background-color .2s ease,border-color .2s ease}.nav.solid{background:rgba(14,12,32,.94);border-color:var(--line);}
+.cap{transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}.cap.on{transition-duration:.5s;transition-delay:.12s}
+.cloud{position:absolute;width:90px;height:22px;background:#fff;opacity:.8;animation:cl 70s linear infinite both}.cloud::before{content:"";position:absolute;left:18px;top:-16px;width:46px;height:20px;background:#fff}
+@keyframes cl{from{transform:translate3d(-20vw,0,0)}to{transform:translate3d(120vw,0,0)}}
+.walker{animation-play-state:paused}.walker.walking{animation-play-state:running}
+.title span{transition:translate .25s var(--ease-out),rotate .25s var(--ease-out)}
+.eye{animation:blink 5s infinite}@keyframes blink{0%,93%,100%{scale:1 1}96%{scale:1 .1}}
+.card{transition:scale .2s var(--ease-out)}
+.cta .button-primary{position:relative}.cta .button-primary::after{content:"";position:absolute;inset:-2px;border:2px solid var(--aur);opacity:0;pointer-events:none;animation:ring 2.4s var(--ease-out) 2.5s infinite}
+.win-log{min-height:86px;overflow:hidden}
+</style></head><body><div id="boot"><div class="bt"><p></p><div class="bar"><i></i></div></div></div>
+<nav class="nav"><a class="brand" href="/" style="text-decoration:none;color:var(--text)"><img class="brand-mark" src="/aurora-bot.png" alt="">Aurora Bot</a><a class="button button-primary magnet" href="/login">Sign in <span>→</span></a></nav>
+
+<header class="hero"><div>
+<div id="pm"><div class="fl"><div class="mw" id="mw"><img class="mascot" src="/aurora-bot.png" alt="Aurora Bot mascot"><i class="eye" style="left:37.6%"></i><i class="eye" style="left:56.4%"></i></div></div></div>
+<h1 class="title" aria-label="Aurora"><span style="--i:0">A</span><span style="--i:1">U</span><span style="--i:2">R</span><span style="--i:3">O</span><span style="--i:4">R</span><span style="--i:5">A</span></h1>
+<p>Your Minecraft AFK bot, online while you sleep. A private panel where everyone runs their own bot.</p>
+<a class="button button-primary magnet" href="/login">Open the panel <span>→</span></a>
+</div></header>
+
+<section class="scene" id="scene"><div class="stick">
+<div class="sky"></div><div class="cloud" style="top:12%;animation-duration:80s;animation-delay:-20s"></div><div class="cloud" style="top:26%;animation-duration:110s;animation-delay:-70s;transform:scale(.7)"></div><div class="cloud" style="top:6%;animation-duration:95s;animation-delay:-45s"></div><div class="night" id="night"></div>
+<div class="orb" id="sun"></div><div class="orb moon" id="moon"></div>
+<div class="caps">
+<div class="cap on"><h2>It logs itself in.</h2><p>Registers and signs in on AuthMe servers, and accepts teleport requests from the players you allow.</p></div>
+<div class="cap"><h2>It walks your farm.</h2><p>Record checkpoints once, then send the bot to any of them.</p></div>
+<div class="cap"><h2>It gets back up.</h2><p>Kicked or disconnected? It reconnects, and a watchdog un-sticks it.</p></div>
+<div class="cap"><h2>It's still there at night.</h2><p>Replies to chat and whispers while you're away.</p></div>
+</div>
+<div class="ground"></div>
+<div class="flag" style="left:30%"></div><div class="flag" style="left:52%"></div><div class="flag" style="left:74%"></div>
+<img class="walker" id="walker" src="/aurora-bot.png" alt="">
+</div></section>
+
+<section class="hz" id="hz"><div class="stick"><div class="track" id="track">
+<div class="panel card"><div class="ic">&gt;_</div><div><h3>Live console</h3><p>Server chat, bot events and your own commands, streaming as they happen.</p></div></div>
+<div class="panel card"><div class="ic">3D</div><div><h3>Live view</h3><p>Open a 3D render of what your bot sees, right inside the panel.</p></div></div>
+<div class="panel card"><div class="ic">⚑</div><div><h3>Farm routes</h3><p>Save named checkpoints along a walkable path and send the bot to any of them.</p></div></div>
+<div class="panel card"><div class="ic">♥</div><div><h3>Health and hunger</h3><p>Hearts, food, position and ping, updated live from the bot.</p></div></div>
+<div class="panel card"><div class="ic">⌂</div><div><h3>Your bot, only yours</h3><p>Every account has its own connection, chat log and route. Nothing is shared.</p></div></div>
+</div></div></section>
+
+<div class="marq" aria-hidden="true"><div><span>AUTO LOGIN <b>★</b></span><span>FARM ROUTES <b>★</b></span><span>LIVE CONSOLE <b>★</b></span><span>AUTO RECONNECT <b>★</b></span><span>3D VIEW <b>★</b></span> <span>AUTO LOGIN <b>★</b></span><span>FARM ROUTES <b>★</b></span><span>LIVE CONSOLE <b>★</b></span><span>AUTO RECONNECT <b>★</b></span><span>3D VIEW <b>★</b></span></div></div>
+
+<section class="pv" id="pv"><h2 data-reveal>Everything on one screen.</h2>
+<div class="win" id="win"><div class="win-bar"><i></i><i></i><i></i><span>aurora-bot / panel</span></div>
+<div class="win-body"><div class="win-side"><b>&gt;_ Console</b><b>⚑ Route</b><b>◉ Live view</b><b>⚙ Settings</b></div>
+<div class="win-main"><div class="win-banner"><span class="dot"></span><div><small>Connection</small><strong>Online</strong></div></div>
+<div class="win-v"><div>Health<div class="pips" style="--c:#ff5a7a"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i></div></div><div>Hunger<div class="pips" style="--c:#ffb04d"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i></div></div><div>Latency<strong id="lat">42 ms</strong></div></div>
+<div class="win-log"><span>[12:01]</span> Logged in. Bot online.<br><span>[12:14]</span> &lt;Steve&gt; hello<br><span>[12:14]</span> Bot: Hello! Try !help</div></div></div></div></section>
+
+<section class="sec"><h2 data-reveal>See what it says.</h2><div class="term" id="term" data-reveal></div></section>
+
+<section class="sec"><h2 data-reveal>Three steps to your bot.</h2>
+<div class="steps"><div class="panel" data-reveal><h3>Get an account</h3><p id="signup-note">Sign-up is closed. The admin creates your login.</p></div><div class="panel" data-reveal style="--d:.1s"><h3>Sign in</h3><p>Open the panel and enter your server, port and bot name.</p></div><div class="panel" data-reveal style="--d:.2s"><h3>Start the bot</h3><p>Press Start bot and watch it join in the console.</p></div></div></section>
+
+<section class="cta"><h2 data-reveal>Go AFK.<br>Stay online.</h2><p data-reveal class="lede" id="cta-note" style="margin:18px auto 28px">Access is by invitation only.</p><a class="button button-primary magnet" href="/login">Sign in <span>→</span></a>
+<div class="footer" style="justify-content:center;border:0;margin-top:80px"><span>Aurora Bot</span><span>Built by <strong>thecoolguy0077</strong></span></div></section>
+
+<script src="/fx.js"></script>
+<script>
+const $=s=>document.querySelector(s),clamp=v=>Math.max(0,Math.min(1,v)),prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+const caps=[...document.querySelectorAll('.cap')],flags=[...document.querySelectorAll('.flag')],track=$('#track');
+const nd=$('#night'),sun=$('#sun'),moon=$('#moon'),wk=$('#walker'),win=$('#win'),pvs=$('#pv'),scn=$('#scene'),hzs=$('#hz'),hc=$('.hero>div'),ttl=$('.title'),pm=$('#pm'),hp=$('.hero p'),cards=[...document.querySelectorAll('.card')],nav=$('.nav'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lastY=scrollY,vel=0,pend=0;
+function tick(){pend=0;
+  const vw=innerWidth,vh=innerHeight,sy=scrollY,rs=scn.getBoundingClientRect(),rp=pvs.getBoundingClientRect(),rh=hzs.getBoundingClientRect(),cr=cards.map(c=>c.getBoundingClientRect());
+  const p=clamp(-rs.top/(rs.height-vh)),q=clamp((vh-rp.top)/(vh*.85)),hh=clamp(-rh.top/(rh.height-vh));
+  vel=sy-lastY;lastY=sy;
+  nd.style.opacity=clamp((p-.55)*3);sun.style.opacity=1-clamp((p-.35)*3);moon.style.opacity=clamp((p-.6)*3);
+  sun.style.left=`${8+p*60}%`;sun.style.top=`${50-Math.sin(clamp(p*1.3)*Math.PI)*38}%`;moon.style.left=`${45+p*40}%`;moon.style.top=`${22-p*8}%`;
+  wk.style.left=`${4+p*84}%`;
+  flags.forEach((f,i)=>f.classList.toggle('lit',p>[.22,.45,.7][i]));
+  const a=Math.min(3,Math.floor(p*4));caps.forEach((c,i)=>c.classList.toggle('on',i===a));
+  win.style.transform=`perspective(1400px) rotateX(${(1-q)*42}deg) scale(${.84+.16*q})`;
+  if(sy<vh*1.2){hc.style.opacity=Math.max(0,1-sy/(vh*.9));ttl.style.transform=`translate3d(0,${sy*.22}px,0)`;pm.style.transform=`translate3d(0,${sy*.12}px,0)`;hp.style.transform=`translate3d(0,${sy*.32}px,0)`}
+  track.style.transform=`translateX(${-hh*(track.scrollWidth-vw)}px)`;
+  cards.forEach((c,i)=>{const r=cr[i];c.style.scale=1-Math.min(1,Math.abs(r.left+r.width/2-vw/2)/(vw*.55))*.07});
+  nav.classList.toggle('solid',sy>40);
+}
+const req=()=>pend||(pend=requestAnimationFrame(tick));
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);tick();
+if(!still){ /* scroll velocity drives the marquee speed and the walker */
+  const mqa=$('.marq div').getAnimations()[0];
+  (function loop(){vel*=.92;if(mqa)mqa.playbackRate+=((1+Math.min(8,Math.abs(vel)*.35))-mqa.playbackRate)*.1;wk.classList.toggle('walking',Math.abs(vel)>.4);requestAnimationFrame(loop)})();
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){ /* hero letters shy away from the cursor */
+    const Ls=[...document.querySelectorAll('.title span')];let mx=-999,my=-999,pq=0;
+    addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;pq||(pq=requestAnimationFrame(()=>{pq=0;if(scrollY>innerHeight*.8)return;const rs=Ls.map(l=>l.getBoundingClientRect());Ls.forEach((l,i)=>{const r=rs[i],dx=r.left+r.width/2-mx,dy=r.top+r.height/2-my,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/240);l.style.translate=`${dx/d*f*22}px ${dy/d*f*22}px`;l.style.rotate=`${dx/d*f*9}deg`})}))},{passive:true});
+  }
+  const msgs=['<span>[12:31]</span> &lt;Alex&gt; afk?','<span>[12:31]</span> Bot: Still here.','<span>[12:40]</span> Reached checkpoint: wheat','<span>[12:52]</span> &lt;Sam&gt; !help','<span>[12:52]</span> Bot: Try !help, !ping'],lg=$('.win-log'),lt=$('#lat');let mi=0,seen=false;
+  new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.4}).observe(win);
+  setInterval(()=>{if(!seen||document.hidden)return;const d=document.createElement('div');d.innerHTML=msgs[mi++%msgs.length];d.style.animation='logIn .18s var(--ease-out) both';lg.appendChild(d);while(lg.children.length>4)lg.firstElementChild.remove();lt.textContent=(38+Math.round(Math.random()*14))+' ms'},2400);
+}
+fetch('/api/public-config').then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.registrationOpen)return;
+  $('#signup-note').textContent='Create your own account, then sign in.';
+  const n=$('#cta-note');n.textContent='Create an account, then activate a bot with an access code. ';
+  const a=document.createElement('a');a.href='/register';a.textContent='Create an account';n.appendChild(a)}).catch(()=>{});
+(()=>{const b=$('#boot'),go=()=>document.body.classList.add('go'),ready=()=>document.fonts.ready.then(()=>requestAnimationFrame(go));let seen=0;try{seen=sessionStorage.getItem('ab')}catch{}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){b.remove();ready();setTimeout(go,1500);return}
+const L=['> booting aurora...','> loading night sky... ok','> waking the bot... ok','> ready.'],p=b.querySelector('p'),bar=b.querySelector('i');
+L.forEach((t,i)=>setTimeout(()=>{p.innerHTML+=t+'<br>';bar.style.width=(i+1)*25+'%'},i*380));
+setTimeout(()=>{b.classList.add('out');ready();try{sessionStorage.setItem('ab','1')}catch{};setTimeout(()=>b.remove(),600);setTimeout(go,1100)},L.length*380+250)})();
+const eyes=[...document.querySelectorAll('.eye')];addEventListener('pointermove',e=>{const dx=(e.clientX/innerWidth-.5)*9,dy=(e.clientY/innerHeight-.5)*7;eyes.forEach(y=>y.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`)},{passive:true});
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now(),el=$('#lat');(function s(n){const k=Math.min(1,(n-t0)/900);el.textContent=Math.round(42*(1-Math.pow(1-k,3)))+' ms';k<1&&requestAnimationFrame(s)})(t0)},{threshold:.5}).observe($('#win'));
+const m=$('#mw');addEventListener('pointermove',e=>{m.style.transform=`perspective(600px) rotateY(${(e.clientX/innerWidth-.5)*22}deg) rotateX(${(.5-e.clientY/innerHeight)*18}deg)`},{passive:true});
+const L=[['m','[12:01:04] Connecting to your server...'],['s','[12:01:06] Logged in. /login accepted.'],['c','[12:01:07] Bot online. AFK movement started.'],['s','[12:14:40] <Steve> hello'],['c','[12:14:41] Bot: Hello! Try !help'],['w','[12:30:12] Kicked: connection reset'],['c','[12:30:20] Reconnected. Back online.']];
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const t=$('#term');L.forEach(([c,x],i)=>setTimeout(()=>{t.insertAdjacentHTML('beforeend',`<div class="${c}">${x}</div>`)},i*700))},{threshold:.5}).observe($('#term'));
+
+const G='#$%&*+<>?/',scr=el=>{const t=el.textContent;let n=0;const iv=setInterval(()=>{el.textContent=[...t].map((c,i)=>i<n||c===' '?c:G[Math.random()*G.length|0]).join('');if((n+=.7)>t.length){el.textContent=t;clearInterval(iv)}},35)};
+document.querySelectorAll('.sec>h2,.pv h2').forEach(h=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();matchMedia('(prefers-reduced-motion:reduce)').matches||scr(h)}},{threshold:.6}).observe(h));
+
+</script></body></html>
